@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For You 🤍</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --sunset-1: #FFF0E5;
+      --sunset-2: #FFE5D9;
+      --sunset-3: #FFDAC1;
+      --rose-gold: #E8B4B8;
+      --deep-rose: #C98986;
+      --warm-text: #8B6F5C;
+      --glow: rgba(232, 180, 184, 0.4);
+    }
+
+    body {
+      font-family: 'Playfair Display', serif;
+      background: linear-gradient(135deg, 
+        var(--sunset-1) 0%, 
+        var(--sunset-2) 25%,
+        var(--sunset-3) 50%,
+        #FFD4BA 75%,
+        #FFCBB3 100%
+      );
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Animated gradient background */
+    body::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255, 182, 193, 0.3) 0%, transparent 70%);
+      animation: rotate 20s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes rotate {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* Floating hearts */
+    @keyframes floatHeart {
+      0% {
+        transform: translateY(100vh) rotate(0deg) scale(0);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.7;
+        transform: translateY(90vh) rotate(45deg) scale(1);
+      }
+      90% {
+        opacity: 0.7;
+        transform: translateY(10vh) rotate(315deg) scale(1);
+      }
+      100% {
+        transform: translateY(0) rotate(360deg) scale(0);
+        opacity: 0;
+      }
+    }
+
+    .floating-heart {
+      position: absolute;
+      font-size: 25px;
+      animation: floatHeart 12s infinite;
+      pointer-events: none;
+      filter: drop-shadow(0 0 10px var(--glow));
+    }
+
+    .floating-heart:nth-child(1) { left: 15%; animation-delay: 0s; animation-duration: 14s; }
+    .floating-heart:nth-child(2) { left: 35%; animation-delay: 3s; font-size: 30px; animation-duration: 16s; }
+    .floating-heart:nth-child(3) { left: 55%; animation-delay: 6s; font-size: 20px; animation-duration: 13s; }
+    .floating-heart:nth-child(4) { left: 75%; animation-delay: 9s; font-size: 28px; animation-duration: 15s; }
+    .floating-heart:nth-child(5) { left: 90%; animation-delay: 12s; font-size: 22px; animation-duration: 17s; }
+
+    .container {
+      max-width: 700px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(25px);
+      border-radius: 40px;
+      padding: 60px 50px;
+      box-shadow: 
+        0 25px 80px rgba(232, 180, 184, 0.4),
+        inset 0 0 60px rgba(255, 255, 255, 0.3);
+      border: 2px solid rgba(255, 255, 255, 0.8);
+      position: relative;
+      z-index: 1;
+      animation: fadeIn 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(40px) scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Decorative corner elements */
+    .corner-decoration {
+      position: absolute;
+      width: 80px;
+      height: 80px;
+      opacity: 0.15;
+      font-size: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .corner-decoration.top-left { top: 20px; left: 20px; }
+    .corner-decoration.top-right { top: 20px; right: 20px; }
+    .corner-decoration.bottom-left { bottom: 20px; left: 20px; }
+    .corner-decoration.bottom-right { bottom: 20px; right: 20px; }
+
+    .message-content {
+      text-align: center;
+      animation: slideUp 1.5s cubic-bezier(0.4, 0, 0.2, 1) 0.3s both;
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .heart-icon {
+      font-size: 4em;
+      margin-bottom: 25px;
+      animation: heartbeat 2s ease-in-out infinite;
+      display: inline-block;
+      filter: drop-shadow(0 5px 15px var(--glow));
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      10% { transform: scale(1.1); }
+      20% { transform: scale(1); }
+      30% { transform: scale(1.15); }
+      40% { transform: scale(1); }
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.8em;
+      font-weight: 300;
+      color: var(--warm-text);
+      margin-bottom: 35px;
+      letter-spacing: 3px;
+      line-height: 1.4;
+      font-style: italic;
+      animation: fadeIn 1.5s cubic-bezier(0.4, 0, 0.2, 1) 0.6s both;
+    }
+
+    .play-prompt {
+      display: none;
+      background: linear-gradient(135deg, var(--rose-gold), var(--deep-rose));
+      color: white;
+      border: none;
+      padding: 22px 45px;
+      font-size: 1.3em;
+      font-family: 'Playfair Display', serif;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 15px 40px rgba(232, 180, 184, 0.4);
+      letter-spacing: 1px;
+      font-weight: 600;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 15px 40px rgba(232, 180, 184, 0.4); }
+      50% { transform: scale(1.05); box-shadow: 0 20px 50px rgba(232, 180, 184, 0.6); }
+    }
+
+    .play-prompt:hover {
+      transform: translateY(-4px) scale(1.05);
+      box-shadow: 0 20px 60px rgba(232, 180, 184, 0.6);
+    }
+
+    .play-prompt.active {
+      display: inline-block;
+      animation: fadeIn 0.8s ease-out 1s both;
+    }
+
+    .audio-controls {
+      display: none;
+      margin-top: 40px;
+      animation: fadeIn 0.8s ease-out both;
+    }
+
+    .audio-controls.active {
+      display: block;
+    }
+
+    audio {
+      width: 100%;
+      outline: none;
+      border-radius: 50px;
+      filter: drop-shadow(0 10px 30px var(--glow));
+    }
+
+    /* Custom audio player styling */
+    audio::-webkit-media-controls-panel {
+      background: linear-gradient(to right, var(--sunset-2), var(--rose-gold));
+    }
+
+    audio::-webkit-media-controls-current-time-display,
+    audio::-webkit-media-controls-time-remaining-display {
+      color: var(--warm-text);
+      text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+    }
+
+    .playing-indicator {
+      display: none;
+      margin-top: 30px;
+      font-size: 1.2em;
+      color: var(--deep-rose);
+      font-style: italic;
+      animation: fadeIn 0.5s ease-out;
+    }
+
+    .playing-indicator.active {
+      display: block;
+    }
+
+    /* Sparkles effect */
+    .sparkle {
+      position: fixed;
+      pointer-events: none;
+      font-size: 25px;
+      animation: sparkleFloat 2s ease-out forwards;
+    }
+
+    @keyframes sparkleFloat {
+      0% {
+        transform: translateY(0) rotate(0deg) scale(0);
+        opacity: 1;
+      }
+      50% {
+        opacity: 1;
+        transform: translateY(-100px) rotate(180deg) scale(1);
+      }
+      100% {
+        transform: translateY(-200px) rotate(360deg) scale(0);
+        opacity: 0;
+      }
+    }
+
+    .loading {
+      text-align: center;
+      color: var(--deep-rose);
+      font-size: 1.3em;
+      font-style: italic;
+      animation: fadeIn 0.5s ease-out;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 45px 30px;
+        border-radius: 30px;
+      }
+
+      h1 {
+        font-size: 2em;
+        letter-spacing: 1px;
+      }
+
+      .heart-icon {
+        font-size: 3em;
+      }
+
+      .play-prompt {
+        padding: 18px 35px;
+        font-size: 1.1em;
+      }
+
+      .corner-decoration {
+        width: 50px;
+        height: 50px;
+        font-size: 30px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 35px 20px;
+      }
+
+      h1 {
+        font-size: 1.6em;
+      }
+
+      .floating-heart {
+        font-size: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Floating hearts background -->
+  <div class="floating-heart">💗</div>
+  <div class="floating-heart">💕</div>
+  <div class="floating-heart">💖</div>
+  <div class="floating-heart">💝</div>
+  <div class="floating-heart">💞</div>
+
+  <div class="container">
+    <!-- Decorative corners -->
+    <div class="corner-decoration top-left">🌹</div>
+    <div class="corner-decoration top-right">🌹</div>
+    <div class="corner-decoration bottom-left">✨</div>
+    <div class="corner-decoration bottom-right">✨</div>
+
+    <div class="message-content">
+      <div class="loading" id="loading">
+        Loading your special message... 💕
+      </div>
+
+      <div id="content" style="display: none;">
+        <div class="heart-icon">💗</div>
+        <h1 id="messageText"></h1>
+        
+        <button class="play-prompt" id="playPrompt">
+          Tap to hear something special 💗
+        </button>
+
+        <div class="audio-controls" id="audioControls">
+          <audio id="audioPlayer" controls controlsList="nodownload">
+            <source id="audioSource" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio>
+          <div class="playing-indicator" id="playingIndicator">
+            Now playing... 🎵
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const messageId = window.location.pathname.split('/').pop();
+    const audioPlayer = document.getElementById('audioPlayer');
+    const playPrompt = document.getElementById('playPrompt');
+    const audioControls = document.getElementById('audioControls');
+    const playingIndicator = document.getElementById('playingIndicator');
+    const loading = document.getElementById('loading');
+    const content = document.getElementById('content');
+
+    // Load message data
+    async function loadMessage() {
+      try {
+        const response = await fetch(`/api/message/${messageId}`);
+        const data = await response.json();
+
+        if (data.error) {
+          document.getElementById('messageText').textContent = 'Message not found 💔';
+          loading.style.display = 'none';
+          content.style.display = 'block';
+          return;
+        }
+
+        document.getElementById('messageText').textContent = data.message;
+        document.getElementById('audioSource').src = data.audioPath;
+        audioPlayer.load();
+
+        loading.style.display = 'none';
+        content.style.display = 'block';
+
+        // Try autoplay
+        tryAutoplay();
+      } catch (error) {
+        console.error('Error loading message:', error);
+        document.getElementById('messageText').textContent = 'Error loading message 💔';
+        loading.style.display = 'none';
+        content.style.display = 'block';
+      }
+    }
+
+    async function tryAutoplay() {
+      try {
+        await audioPlayer.play();
+        showAudioControls();
+        createSparkles();
+      } catch (error) {
+        // Autoplay blocked, show play button
+        playPrompt.classList.add('active');
+      }
+    }
+
+    playPrompt.addEventListener('click', function() {
+      audioPlayer.play();
+      showAudioControls();
+      playPrompt.style.display = 'none';
+      createSparkles();
+    });
+
+    function showAudioControls() {
+      audioControls.classList.add('active');
+    }
+
+    // Audio event listeners
+    audioPlayer.addEventListener('play', function() {
+      playingIndicator.classList.add('active');
+      createContinuousSparkles();
+    });
+
+    audioPlayer.addEventListener('pause', function() {
+      playingIndicator.classList.remove('active');
+    });
+
+    audioPlayer.addEventListener('ended', function() {
+      playingIndicator.classList.remove('active');
+    });
+
+    function createSparkles() {
+      for (let i = 0; i < 8; i++) {
+        setTimeout(() => {
+          const sparkle = document.createElement('div');
+          sparkle.className = 'sparkle';
+          sparkle.textContent = ['✨', '💫', '⭐', '🌟'][Math.floor(Math.random() * 4)];
+          sparkle.style.left = (Math.random() * window.innerWidth) + 'px';
+          sparkle.style.top = (Math.random() * window.innerHeight) + 'px';
+          document.body.appendChild(sparkle);
+          setTimeout(() => sparkle.remove(), 2000);
+        }, i * 150);
+      }
+    }
+
+    let sparkleInterval;
+    function createContinuousSparkles() {
+      clearInterval(sparkleInterval);
+      sparkleInterval = setInterval(() => {
+        if (!audioPlayer.paused) {
+          const sparkle = document.createElement('div');
+          sparkle.className = 'sparkle';
+          sparkle.textContent = '✨';
+          sparkle.style.left = (Math.random() * window.innerWidth) + 'px';
+          sparkle.style.top = (Math.random() * window.innerHeight) + 'px';
+          sparkle.style.fontSize = (15 + Math.random() * 15) + 'px';
+          document.body.appendChild(sparkle);
+          setTimeout(() => sparkle.remove(), 2000);
+        } else {
+          clearInterval(sparkleInterval);
+        }
+      }, 800);
+    }
+
+    // Load message on page load
+    loadMessage();
+  </script>
+</body>
+</html>
